@@ -1,0 +1,18 @@
+# Full-stack deploy (Node server + /api + AI assistant + auto sync) on Render.com
+services:
+  - type: web
+    name: mauqahub
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false

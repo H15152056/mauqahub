@@ -138,7 +138,7 @@ export function AiMessageContent({ message, onNavigate }: AiMessageContentProps)
                 <Link
                   to={`/jobs/${opportunity.id}`}
                   onClick={onNavigate}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--mh-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--mh-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
                 >
                   View Details
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

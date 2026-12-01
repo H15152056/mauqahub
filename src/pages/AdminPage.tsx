@@ -677,7 +677,7 @@ export function AdminPage() {
             <button
               type="submit"
               disabled={authLoading}
-              className="min-h-[44px] w-full rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] w-full rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] disabled:opacity-60 cursor-pointer"
             >
               {authLoading
                 ? 'Please wait...'
@@ -704,7 +704,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={openNewForm}
-                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] cursor-pointer"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Add opportunity
@@ -712,7 +712,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--mh-border)] bg-[var(--mh-card)] px-4 py-2 text-sm font-semibold text-[var(--mh-text)] transition-colors duration-150 hover:border-[var(--mh-primary)] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--mh-border)] bg-[var(--mh-card)] px-4 py-2 text-sm font-semibold text-[var(--mh-text)] mh-btn hover:border-[var(--mh-primary)] cursor-pointer"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Log out
@@ -1803,9 +1803,9 @@ export function AdminPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="mh-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-md rounded-xl border border-[var(--mh-border)] bg-[var(--mh-card)] p-6">
+          <div className="mh-modal w-full max-w-md rounded-xl border border-[var(--mh-border)] bg-[var(--mh-card)] p-6">
             <h2 id="delete-modal-title" className="font-display text-xl font-bold text-[var(--mh-text)]">
               Delete this opportunity?
             </h2>

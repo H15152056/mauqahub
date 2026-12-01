@@ -180,7 +180,7 @@ export function AiChatPanel({ variant = 'page', onClose, onNavigate }: AiChatPan
             type="submit"
             disabled={isLoading || !input.trim()}
             aria-label="Send message"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>Send</span>

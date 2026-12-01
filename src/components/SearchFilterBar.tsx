@@ -140,7 +140,7 @@ export function SearchFilterBar({
           <div className="sm:col-span-2 lg:col-span-2 flex items-center gap-2">
             <button
               type="submit"
-              className="min-h-[44px] w-full whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
+              className="min-h-[44px] w-full whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
             >
               Search
             </button>

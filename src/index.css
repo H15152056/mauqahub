@@ -74,6 +74,75 @@
   animation: mhHeroFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* ===== Motion system (6 principles) ===== */
+:root {
+  --mh-ease: cubic-bezier(0.4, 0, 0.2, 1);   /* Slow in, slow out */
+  --mh-fast: 150ms;                           /* Snappy timing */
+  --mh-normal: 250ms;
+}
+
+/* Exaggerated feedback: buttons */
+.mh-btn {
+  transition: transform var(--mh-fast) var(--mh-ease),
+              box-shadow var(--mh-fast) var(--mh-ease),
+              background-color var(--mh-fast) var(--mh-ease),
+              border-color var(--mh-fast) var(--mh-ease),
+              color var(--mh-fast) var(--mh-ease);
+}
+.mh-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.mh-btn:active { transform: translateY(1px) scale(0.97); box-shadow: none; }
+
+/* Exaggerated feedback: cards */
+.mh-card {
+  transition: transform var(--mh-normal) var(--mh-ease),
+              box-shadow var(--mh-normal) var(--mh-ease),
+              border-color var(--mh-fast) var(--mh-ease);
+}
+.mh-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+
+/* Follow-through: staggered entry for grids */
+@keyframes mhRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.mh-stagger > * {
+  /* "backwards" = hidden during delay, but hover transforms still work after */
+  animation: mhRise var(--mh-normal) var(--mh-ease) backwards;
+}
+.mh-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.mh-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.mh-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.mh-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.mh-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.mh-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.mh-stagger > *:nth-child(n+7) { animation-delay: 360ms; }
+
+/* Staging the focus: modal overlay + box */
+@keyframes mhFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mhPopIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+.mh-overlay { backdrop-filter: blur(4px); animation: mhFadeIn var(--mh-normal) var(--mh-ease); }
+.mh-modal { animation: mhPopIn var(--mh-normal) var(--mh-ease); }
+
+/* Squash and stretch: floating AI button */
+@keyframes mhSquash {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(1.2, 0.8); }
+  60%  { transform: scale(0.92, 1.12); }
+  100% { transform: scale(1, 1); }
+}
+.mh-pop:active { animation: mhSquash 300ms var(--mh-ease); }
+
+/* Exaggerated feedback: error shake (plays when error appears) */
+@keyframes mhShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.mh-shake { animation: mhShake 300ms var(--mh-ease); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

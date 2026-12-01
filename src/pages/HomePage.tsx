@@ -43,7 +43,7 @@ function OpportunitySectionBlock({ title, subtitle, viewAllTo, items }: SectionB
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mh-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.slice(0, 3).map((job) => (
           <OpportunityCard key={job.id} opportunity={job} />
         ))}
@@ -227,7 +227,7 @@ export function HomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to="/fields"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
               >
                 Explore Opportunities
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -236,7 +236,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={openWidget}
-                className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border border-[var(--mh-border)] bg-[var(--mh-card)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-text)] transition-colors duration-150 hover:border-[var(--mh-orange)] hover:text-[var(--mh-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border border-[var(--mh-border)] bg-[var(--mh-card)] px-5 py-2.5 text-sm font-semibold text-[var(--mh-text)] mh-btn hover:border-[var(--mh-orange)] hover:text-[var(--mh-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
               >
                 Start Your Journey
               </button>
@@ -274,7 +274,7 @@ export function HomePage() {
       {error && (
         <div
           role="alert"
-          className="mt-8 rounded-lg border border-[var(--mh-error)]/40 bg-[var(--mh-error-bg)] p-4 text-sm text-[var(--mh-error)]"
+          className="mh-shake mt-8 rounded-lg border border-[var(--mh-error)]/40 bg-[var(--mh-error-bg)] p-4 text-sm text-[var(--mh-error)]"
         >
           <p className="font-semibold">{error}</p>
           <button
@@ -290,7 +290,7 @@ export function HomePage() {
       {loading && !error && (
         <section className="mt-8" aria-busy="true">
           <div className="mb-4 h-4 w-44 rounded bg-[var(--mh-border)] animate-pulse" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mh-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
@@ -324,13 +324,13 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--mh-border)] bg-[var(--mh-bg)] px-4 py-2 text-sm font-semibold text-[var(--mh-text)] transition-colors duration-150 hover:border-[var(--mh-primary)] cursor-pointer"
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--mh-border)] bg-[var(--mh-bg)] px-4 py-2 text-sm font-semibold text-[var(--mh-text)] mh-btn hover:border-[var(--mh-primary)] cursor-pointer"
               >
                 Clear all filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mh-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {jobs.map((job) => (
                 <OpportunityCard key={job.id} opportunity={job} />
               ))}
@@ -362,7 +362,7 @@ export function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mh-stagger grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {CAREER_FIELDS.map((field) => (
                 <CategoryFieldCard
                   key={field.slug}
@@ -440,7 +440,7 @@ export function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mh-stagger grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {PAKISTAN_OFFICIAL_PORTALS.filter((portal) => portal.featuredOnHome).map((portal) => (
                 <PakistanPortalCard key={portal.id} portal={portal} />
               ))}
@@ -482,7 +482,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={openWidget}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] transition-colors duration-150 hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--mh-primary)] px-4 py-2 text-sm font-semibold text-[var(--mh-primary-contrast)] mh-btn hover:bg-[var(--mh-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)] cursor-pointer"
                 >
                   <Bot className="h-4 w-4 text-[var(--mh-orange)]" aria-hidden="true" />
                   Ask MauqaHub AI

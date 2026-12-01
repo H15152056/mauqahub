@@ -72,7 +72,7 @@ export function FieldsDirectoryPage() {
       </div>
 
       {loading ? (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mh-stagger mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
@@ -81,7 +81,7 @@ export function FieldsDirectoryPage() {
           ))}
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mh-stagger mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CAREER_FIELDS.map((field) => (
             <CategoryFieldCard
               key={field.slug}

@@ -41,7 +41,7 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
       to={`/jobs/${opportunity.id}`}
       className={`group flex h-full flex-col rounded-lg border border-[var(--mh-border)] border-l-4 ${getBorderAccentClass(
         opportunity.type
-      )} bg-[var(--mh-card)] p-4 transition-colors duration-150 hover:border-[var(--mh-primary)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]`}
+      )} bg-[var(--mh-card)] p-4 mh-card hover:border-[var(--mh-primary)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]`}
     >
       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <span className={`rounded px-2 py-0.5 ${getTypeBadgeClass(opportunity.type)}`}>

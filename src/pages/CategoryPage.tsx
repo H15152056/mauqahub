@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Briefcase, X } from 'lucide-react';
 import { OpportunityCard } from '../components/OpportunityCard';
+import { LiveJobSearch } from '../components/LiveJobSearch';
 import { SeoHead } from '../components/SeoHead';
 import { CareerField } from '../data/careerFields';
 import { fetchPublicOpportunities } from '../lib/api';
@@ -168,6 +169,8 @@ export function CategoryPage({ field }: CategoryPageProps) {
           </div>
         </div>
       </section>
+
+      <LiveJobSearch field={field} />
 
       {/* Opportunity Type Tabs within this Field (Jobs, Internships, Scholarships) */}
       <section aria-label="Filter by opportunity type and specialty" className="mt-6 space-y-4">
@@ -390,7 +393,7 @@ export function CategoryPage({ field }: CategoryPageProps) {
         )}
 
         {loading && !error && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mh-stagger grid grid-cols-1 gap-4 md:grid-cols-2">
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
@@ -418,7 +421,7 @@ export function CategoryPage({ field }: CategoryPageProps) {
         )}
 
         {!loading && !error && jobs.length > 0 && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mh-stagger grid grid-cols-1 gap-4 md:grid-cols-2">
             {jobs.map((job) => (
               <OpportunityCard key={job.id} opportunity={job} />
             ))}

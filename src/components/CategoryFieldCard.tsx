@@ -14,7 +14,7 @@ export function CategoryFieldCard({ field, count }: CategoryFieldCardProps) {
   return (
     <Link
       to={`/jobs/${field.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--mh-border)] bg-[var(--mh-card)] transition-colors duration-150 hover:border-[var(--mh-primary)]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--mh-border)] bg-[var(--mh-card)] mh-card hover:border-[var(--mh-primary)]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mh-primary)]"
     >
       <div className="aspect-video w-full overflow-hidden bg-[var(--mh-soft-green)]">
         {!imgFailed ? (
